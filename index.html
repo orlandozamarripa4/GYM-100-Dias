@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan B 2027">
+<meta name="theme-color" content="#020617">
+<title>Plan B 2027 — Rutina, Pesos, Tiempos e Historial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:12px 12px 90px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:14px;margin-bottom:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5eead4;background:#042f2e;border:1px solid #115e59;padding:4px 10px;border-radius:99px}
+h1{font-size:20px;margin:8px 0 4px;color:#fff}h2{font-size:16px;margin:0 0 10px;color:#fff}h3{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em}
+.muted{color:#94a3b8;font-size:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+button,select,input,textarea{font:inherit;font-size:15px}
+.btn{border:1px solid #334155;background:#1e293b;color:#e2e8f0;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn.teal{background:#14b8a6;color:#020617;border-color:#14b8a6;font-weight:800}.btn.sky{background:#0ea5e9;color:#020617;border-color:#0ea5e9;font-weight:800}
+.btn.red{background:#be123c;border-color:#be123c;color:#fff}
+input,select,textarea{background:#020617;border:1px solid #334155;color:#f1f5f9;border-radius:10px;padding:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2dd4bf}
+.big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab{text-align:left;padding:9px;border-radius:12px;border:1px solid #1e293b;background:#0f172a;color:#e2e8f0;cursor:pointer}
+.tab.on{background:#0ea5e9;color:#020617;border-color:#38bdf8}.tab b{display:block;font-size:13px}.tab span{font-size:10px;opacity:.8}
+.ex{border:1px solid #1e293b;background:#0f172a;border-radius:14px;padding:12px;margin-bottom:8px}
+.ex.done{background:#042f2e;border-color:#0f766e}
+.ex .name{font-weight:700;color:#fff;font-size:15px}.ex .last{font-size:12px;color:#7dd3fc;margin-top:3px}
+.ex .w{display:flex;gap:6px;margin-top:8px}.ex .w input{width:100%;min-width:0}
+.ex input[type=checkbox]{width:24px;height:24px;accent-color:#2dd4bf;flex:none;margin-top:2px}
+.grid3{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:640px){.grid3{grid-template-columns:repeat(3,1fr)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #1e293b}th{color:#94a3b8;font-weight:600}
+.scroll{overflow-x:auto}ul{margin:0;padding-left:18px;font-size:13px;color:#cbd5e1}li{margin-bottom:5px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#0f172aee;border-top:1px solid #1e293b;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:9}
+.sticky .in{max-width:960px;margin:0 auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kpi div{background:#020617;border:1px solid #1e293b;border-radius:12px;padding:10px}.kpi b{display:block;font-size:20px;color:#5eead4}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#14b8a6;color:#020617;font-weight:800;padding:10px 16px;border-radius:12px;display:none;z-index:20}
+canvas{width:100%;height:180px;background:#020617;border:1px solid #1e293b;border-radius:12px}
+.fbr{position:absolute;opacity:0;pointer-events:none}.fbp{display:none}#fb-lunes:checked~.fbp-lunes{display:block}#fb-lunes:checked~.tabs .fbl-lunes{background:#0ea5e9;color:#020617;border-color:#38bdf8}#fb-martes:checked~.fbp-martes{display:block}#fb-martes:checked~.tabs .fbl-martes{background:#0ea5e9;color:#020617;border-color:#38bdf8}#fb-jueves:checked~.fbp-jueves{display:block}#fb-jueves:checked~.tabs .fbl-jueves{background:#0ea5e9;color:#020617;border-color:#38bdf8}#fb-viernes:checked~.fbp-viernes{display:block}#fb-viernes:checked~.tabs .fbl-viernes{background:#0ea5e9;color:#020617;border-color:#38bdf8}
+.tab,.btn,label.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none}.tab *{pointer-events:none}@media(max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}.tab{padding:12px}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<div class="wrap">
+<header class="card">
+ <span class="pill">Plan B 2027 • Ejecución 10/10</span>
+ <h1>Rutina de Fuerza 2027 — Plan B Completo (Con Pesos)</h1>
+ <div class="muted">Objetivo: Subir piernas &gt;100%, mantener brazos ~113%, fortalecer antebrazos y bajar grasa visceral/abdominal • Horarios: <b style="color:#e2e8f0">Lun/Mar/Jue 7:00 PM</b> • <b style="color:#e2e8f0">Vie 3:00 PM</b></div>
+</header>
+
+<section class="card">
+ <div class="row between">
+  <div><div class="muted">⏱️ Duración de la sesión</div><div id="sessClock" class="big" style="color:#7dd3fc">00:00:00</div><div id="sessInfo" class="muted">Sin iniciar</div></div>
+  <div class="row"><button id="sessStart" class="btn teal">▶ Iniciar sesión</button><button id="sessEnd" class="btn">■ Terminar</button></div>
+ </div>
+</section>
+
+<section class="card">
+ <div class="row">
+  <label for="sessionDate"><b>Fecha:</b></label>
+  <input type="date" id="sessionDate">
+  <button id="prevDateBtn" class="btn">◀</button><button id="nextDateBtn" class="btn">▶</button>
+  <select id="savedDatesSelect"><option value="">Historial de fechas...</option></select>
+  <span id="savedCountBadge" class="muted">0 fechas guardadas</span>
+ </div>
+</section>
+
+<div id="jsErr" class="card" style="display:none;border-color:#b45309;color:#fcd34d;font-size:13px"></div>
+<div id="noJs">
+<div class="card" style="border-color:#b45309;background:#1c1206"><b style="color:#fcd34d">Vista básica:</b> <span class="muted">este visor bloquea funciones (guardar pesos y cronómetros). Puedes ver la rutina por día. Para usar todo, abre el archivo en Chrome o Safari.</span></div>
+<input type="radio" name="fbday" id="fb-lunes" class="fbr" checked><input type="radio" name="fbday" id="fb-martes" class="fbr"><input type="radio" name="fbday" id="fb-jueves" class="fbr"><input type="radio" name="fbday" id="fb-viernes" class="fbr"><div class="tabs"><label for="fb-lunes" class="tab fbl-lunes"><b>Lunes — Base</b><span>7:00 PM • ~65–73 min</span></label><label for="fb-martes" class="tab fbl-martes"><b>Martes — Pierna+ / Corta</b><span>7:00 PM • ~95–143 min c/cardio</span></label><label for="fb-jueves" class="tab fbl-jueves"><b>Jueves — Variación</b><span>7:00 PM • ~65–73 min</span></label><label for="fb-viernes" class="tab fbl-viernes"><b>Viernes — Pierna+ / Larga</b><span>3:00 PM • ~95–143 min c/cardio</span></label></div><div class="fbp fbp-lunes"><div class="card"><b style="color:#fff">Lunes (7:00 PM) — Pecho (2), Espalda (2) y Hombro (3 cabezas) • Duración estimada: ~65–73 min</b></div><div class="ex"><div class="name">1. Fondos en paralelas (pecho)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">2. Pull-ups / Dominadas (espalda)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">3. Press inclinado con mancuernas (pecho)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">4. Remo con barra o polea baja (espalda)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">5. Press militar con mancuernas o máquina (hombro frontal)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div><div class="ex"><div class="name">6. Elevaciones laterales con mancuernas (hombro lateral)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div><div class="ex"><div class="name">7. Face pull en polea (hombro posterior)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div></div><div class="fbp fbp-martes"><div class="card"><b style="color:#fff">Martes (7:00 PM) — Pierna Fuerte (Extra Cuádriceps) + Tríceps (1×) + Bíceps Corta &amp; Martillo + Cardio LDL</b></div><div class="ex"><div class="name">1. Peso muerto con barra (convencional o rumano)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">2. Prensa de pierna o Sentadilla en Smith/Hack (cuádriceps)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">3. Extensión de cuádriceps en máquina (extra pierna)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">4. Curl femoral acostado</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">5. Elevación de talones de pie (pantorrilla)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">6. Press francés con barra Z o mancuernas (tríceps — cabeza larga)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">7. Fondos entre bancos o extensión en polea con barra (cabeza lateral)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">8. Extensión en polea agarre supino (cabeza medial)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">9. Curl predicador / Scott o en polea baja (bíceps — cabeza corta)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">10. Curl martillo con mancuernas (bíceps / antebrazo)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">11. Caminata inclinada (apoyo LDL)</div><div class="muted">20–30 min • Ritmo moderado</div></div></div><div class="fbp fbp-jueves"><div class="card"><b style="color:#fff">Jueves (7:00 PM) — Pecho (2), Espalda (2) y Hombro (3 cabezas) — Variación • Duración estimada: ~65–73 min</b></div><div class="ex"><div class="name">1. Press de banca plano con barra o mancuernas (pecho)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">2. Remo unilateral c/mancuerna o en máquina (espalda)</div><div class="muted">2 × (3-4-5-6-7) por lado • Desc. 3 min</div></div><div class="ex"><div class="name">3. Fondos en paralelas o Aperturas en máquina/polea (pecho)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">4. Pull-ups / Dominadas agarre neutro o supino (espalda)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">5. Elevaciones frontales en polea o disco (hombro frontal)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div><div class="ex"><div class="name">6. Elevaciones laterales en polea (hombro lateral)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div><div class="ex"><div class="name">7. Pájaros inclinados o Peck Deck inverso (hombro posterior)</div><div class="muted">2 × (3×7 seguidas) • Desc. 3 min</div></div></div><div class="fbp fbp-viernes"><div class="card"><b style="color:#fff">Viernes (3:00 PM) — Pierna Fuerte (Extra Unilateral) + Tríceps (1×) + Bíceps Larga &amp; Martillo + Cardio LDL</b></div><div class="ex"><div class="name">1. Prensa de pierna o Sentadilla en Smith/Hack</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">2. Peso muerto rumano con mancuernas o barra</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">3. Zancadas / Búlgaras o prensa unilateral (extra pierna)</div><div class="muted">2 × (3-4-5-6-7) por lado • Desc. 3 min</div></div><div class="ex"><div class="name">4. Curl femoral sentado</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">5. Elevación de talones sentado (pantorrilla)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">6. Copa en polea alta con cuerda (tríceps — cabeza larga)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">7. Extensión en polea con cuerda (tríceps — cabeza lateral)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">8. Patada de tríceps en polea o agarre inverso (cabeza medial)</div><div class="muted">1 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">9. Curl inclinado con mancuernas o polea detrás del cuerpo (larga)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">10. Curl martillo en polea con cuerda (bíceps / antebrazo)</div><div class="muted">2 × (3-4-5-6-7) • Desc. 3 min</div></div><div class="ex"><div class="name">11. Caminata inclinada (apoyo LDL)</div><div class="muted">20–30 min • Ritmo moderado</div></div></div></div>
+<nav id="dayTabs" class="tabs"></nav>
+
+<section class="card row between">
+ <div><div id="dayScheduleBanner" style="font-weight:700;color:#fff;font-size:14px"></div><div id="progressText" class="muted">0 / 0 completados</div></div>
+ <div class="row"><button id="exportBtn" class="btn sky">Copiar resumen</button><button id="clearDayBtn" class="btn">Limpiar fecha</button></div>
+</section>
+
+<main id="exerciseList"></main>
+
+<section class="card">
+ <div class="row between"><h2>Notas de Sesión y Control (Cada 4 Semanas)</h2><span class="muted">Se guarda automáticamente por fecha</span></div>
+ <div class="grid3">
+  <div><div class="muted">Cintura (cm)</div><input id="waistInput" inputmode="decimal" placeholder="Ej. 92.5" style="width:100%"></div>
+  <div><div class="muted">Marca referencia (Prensa / Peso muerto)</div><input id="refLiftInput" placeholder="Ej. Prensa 180 kg" style="width:100%"></div>
+  <div><div class="muted">Sensación / Fatiga lumbar (1-10)</div><input id="fatigueInput" placeholder="Ej. 6/10 — sin dolor" style="width:100%"></div>
+ </div>
+ <textarea id="sessionNotes" rows="2" placeholder="Observaciones del entrenamiento, descanso, técnica o cardio..." style="width:100%;margin-top:8px"></textarea>
+</section>
+
+<section class="card">
+ <h2>📈 Historial y Progreso</h2>
+ <div class="kpi"><div><span class="muted">Sesiones</span><b id="kSes">0</b></div><div><span class="muted">Duración prom.</span><b id="kDur">—</b></div><div><span class="muted">Última cintura</span><b id="kWaist">—</b></div></div>
+ <div class="muted" style="margin-bottom:6px">Progreso de peso por ejercicio (S1):</div>
+ <select id="exHistSel" style="width:100%;margin-bottom:8px"></select>
+ <canvas id="chart" width="900" height="360"></canvas>
+ <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>S1</th><th>S2</th></tr></thead><tbody id="exHistBody"></tbody></table></div>
+ <h3 style="margin-top:16px;color:#7dd3fc">Sesiones registradas</h3>
+ <div class="scroll"><table><thead><tr><th>Fecha</th><th>Día</th><th>Duración</th><th>Completados</th><th>Cintura</th></tr></thead><tbody id="sessBody"></tbody></table></div>
+</section>
+
+<section class="card">
+ <h2>💾 Respaldo (importante en el celular)</h2>
+ <div class="muted" style="margin-bottom:8px">Tu historial vive en este navegador. Exporta un respaldo cada semana; si cambias de celular o borras datos, lo importas y no pierdes nada.</div>
+ <div class="row"><button id="backupBtn" class="btn teal">Exportar respaldo (.json)</button><button id="importBtn" class="btn">Importar respaldo</button><button id="csvBtn" class="btn">Exportar Excel (.csv)</button><button id="downloadHtmlBtn" class="btn">Descargar .html</button><input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>
+</section>
+
+<section class="card">
+ <div class="row between" style="border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:10px"><h2 style="margin:0">Guía Completa del Plan B (Sin Pérdida de Información)</h2><span class="muted" style="color:#5eead4">Referencia oficial</span></div>
+ <h3 style="color:#7dd3fc">Tiempos Estimados de Ejecución</h3>
+ <div class="scroll"><table>
+ <thead><tr><th>Día</th><th>Inicio</th><th>Calentamiento</th><th>Fuerza</th><th>Cardio LDL</th><th>Fin Estimado</th><th>Duración Total</th></tr></thead>
+ <tbody>
+ <tr><td><b>Lunes</b></td><td>7:00 PM</td><td>~5–8 min</td><td>~55–65 min</td><td>15–20 min</td><td>~8:25–8:38 PM</td><td style="color:#5eead4"><b>~85–98 min</b></td></tr>
+ <tr><td><b>Martes</b></td><td>7:00 PM</td><td>~5–8 min</td><td>~70–85 min</td><td>Opcional</td><td>~8:20–8:50 PM</td><td style="color:#5eead4"><b>~80–110 min</b></td></tr>
+ <tr><td><b>Jueves</b></td><td>7:00 PM</td><td>~5–8 min</td><td>~55–65 min</td><td>15–20 min</td><td>~8:25–8:38 PM</td><td style="color:#5eead4"><b>~85–98 min</b></td></tr>
+ <tr><td><b>Viernes</b></td><td>3:00 PM</td><td>~5–8 min</td><td>~70–85 min</td><td>20–30 min</td><td>~4:55–5:23 PM</td><td style="color:#5eead4"><b>~95–143 min</b></td></tr>
+ </tbody></table></div>
+ <p class="muted">Nota de ritmo: Mover la caminata inclinada a Lunes y Jueves te permite salir ~8:30 PM en vez de alargar Martes hasta las 9:20 PM, conservando tus 4 días de cardio.</p>
+ <div class="grid2">
+  <div class="card" style="background:#020617"><h3 style="color:#5eead4">Sistema de Progresión</h3><ul>
+   <li><b>Regla General:</b> 2 series efectivas en escalera <span style="color:#5eead4">3–4–5–6–7</span> (25 reps/serie; descanso 3 min). En Martes/Viernes, accesorios de tríceps en <span style="color:#fcd34d">1 serie efectiva</span>.</li>
+   <li><b>Hombro (3 cabezas):</b> 2 series efectivas de <span style="color:#5eead4">3×7 seguidas</span> (21 reps/serie; descanso 3 min).</li>
+   <li><b>Distribución:</b> 2 pecho, 2 espalda, 3 cabezas de hombro, bíceps alternado con martillo.</li>
+   <li><b>Subir peso (nuevo):</b> cuando completes las 2 series con técnica limpia y sin fallo, sube la siguiente sesión (~2.5 kg / 5 lb en tren superior, ~5 kg / 10 lb en pierna).</li>
+  </ul></div>
+  <div class="card" style="background:#020617"><h3 style="color:#7dd3fc">Reglas de Ejecución, Descarga y Cardio LDL</h3><ul>
+   <li><b>Descarga / Autoregulación:</b> Si en semana 3–4 hay molestia lumbar o fatiga articular, baja 1 serie en el extra de pierna.</li>
+   <li><b>Control cada 4 semanas:</b> Registra prensa/peso muerto y cintura (cm) para validar piernas &gt;100% y baja abdominal.</li>
+   <li><b>Calentamiento:</b> 5–8 min movilidad/cardio ligero + 1–2 aproximaciones suaves.</li>
+   <li><b>Cardio LDL:</b> 20–30 min caminata inclinada o bici moderada 2–3×/semana (apoya HDL y baja LDL).</li>
+  </ul></div>
+ </div>
+</section>
+</div>
+
+<div class="sticky"><div class="in">
+ <div><div class="muted">Descanso S1→S2</div><div id="timerDisplay" class="big" style="font-size:24px;color:#2dd4bf">03:00</div></div>
+ <div class="row"><button id="toggleTimer" class="btn teal">Iniciar 3m</button><button id="resetTimer" class="btn">Reset</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>window.onerror=function(){return true};</script>
+<script>
+const ROUTINE={
+lunes:{label:'Lunes — Base',short:'7:00 PM • ~65–73 min',banner:'Lunes (7:00 PM) — Pecho (2), Espalda (2) y Hombro (3 cabezas) • Duración estimada: ~65–73 min',items:[
+{id:'l1',name:'Fondos en paralelas (pecho)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'l2',name:'Pull-ups / Dominadas (espalda)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'l3',name:'Press inclinado con mancuernas (pecho)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'l4',name:'Remo con barra o polea baja (espalda)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'l5',name:'Press militar con mancuernas o máquina (hombro frontal)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'},
+{id:'l6',name:'Elevaciones laterales con mancuernas (hombro lateral)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'},
+{id:'l7',name:'Face pull en polea (hombro posterior)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'}]},
+martes:{label:'Martes — Pierna+ / Corta',short:'7:00 PM • ~95–143 min c/cardio',banner:'Martes (7:00 PM) — Pierna Fuerte (Extra Cuádriceps) + Tríceps (1×) + Bíceps Corta & Martillo + Cardio LDL',items:[
+{id:'m1',name:'Peso muerto con barra (convencional o rumano)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m2',name:'Prensa de pierna o Sentadilla en Smith/Hack (cuádriceps)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m3',name:'Extensión de cuádriceps en máquina (extra pierna)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m4',name:'Curl femoral acostado',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m5',name:'Elevación de talones de pie (pantorrilla)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m6',name:'Press francés con barra Z o mancuernas (tríceps — cabeza larga)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m7',name:'Fondos entre bancos o extensión en polea con barra (cabeza lateral)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m8',name:'Extensión en polea agarre supino (cabeza medial)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m9',name:'Curl predicador / Scott o en polea baja (bíceps — cabeza corta)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m10',name:'Curl martillo con mancuernas (bíceps / antebrazo)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'m11',name:'Caminata inclinada (apoyo LDL)',scheme:'20–30 min • Ritmo moderado'}]},
+jueves:{label:'Jueves — Variación',short:'7:00 PM • ~65–73 min',banner:'Jueves (7:00 PM) — Pecho (2), Espalda (2) y Hombro (3 cabezas) — Variación • Duración estimada: ~65–73 min',items:[
+{id:'j1',name:'Press de banca plano con barra o mancuernas (pecho)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'j2',name:'Remo unilateral c/mancuerna o en máquina (espalda)',scheme:'2 × (3-4-5-6-7) por lado • Desc. 3 min'},
+{id:'j3',name:'Fondos en paralelas o Aperturas en máquina/polea (pecho)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'j4',name:'Pull-ups / Dominadas agarre neutro o supino (espalda)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'j5',name:'Elevaciones frontales en polea o disco (hombro frontal)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'},
+{id:'j6',name:'Elevaciones laterales en polea (hombro lateral)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'},
+{id:'j7',name:'Pájaros inclinados o Peck Deck inverso (hombro posterior)',scheme:'2 × (3×7 seguidas) • Desc. 3 min'}]},
+viernes:{label:'Viernes — Pierna+ / Larga',short:'3:00 PM • ~95–143 min c/cardio',banner:'Viernes (3:00 PM) — Pierna Fuerte (Extra Unilateral) + Tríceps (1×) + Bíceps Larga & Martillo + Cardio LDL',items:[
+{id:'v1',name:'Prensa de pierna o Sentadilla en Smith/Hack',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v2',name:'Peso muerto rumano con mancuernas o barra',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v3',name:'Zancadas / Búlgaras o prensa unilateral (extra pierna)',scheme:'2 × (3-4-5-6-7) por lado • Desc. 3 min'},
+{id:'v4',name:'Curl femoral sentado',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v5',name:'Elevación de talones sentado (pantorrilla)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v6',name:'Copa en polea alta con cuerda (tríceps — cabeza larga)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v7',name:'Extensión en polea con cuerda (tríceps — cabeza lateral)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v8',name:'Patada de tríceps en polea o agarre inverso (cabeza medial)',scheme:'1 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v9',name:'Curl inclinado con mancuernas o polea detrás del cuerpo (larga)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v10',name:'Curl martillo en polea con cuerda (bíceps / antebrazo)',scheme:'2 × (3-4-5-6-7) • Desc. 3 min'},
+{id:'v11',name:'Caminata inclinada (apoyo LDL)',scheme:'20–30 min • Ritmo moderado'}]}};
+const STORAGE_KEY='orlando_plan_b_2027_completo_v1';const START_DATE='2026-12-22';
+const $=id=>document.getElementById(id);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function todayISO(){const t=iso(new Date());return t<START_DATE?START_DATE:t}
+function shiftISO(s,n){const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))}
+function inferDay(s){const[y,m,d]=s.split('-').map(Number);const w=new Date(y,m-1,d).getDay();return{1:'lunes',2:'martes',4:'jueves',5:'viernes'}[w]||currentDay||'martes'}
+let currentDay=null;let currentDate=todayISO();currentDay=inferDay(currentDate);
+let state=(()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||JSON.parse(localStorage.getItem('orlando_plan_b_2027_v2'))||{}}catch(_e){return{}}})();
+function save(){try{window.localStorage&&localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_e){toast('No se pudo guardar localmente.')}refreshDates();renderHistory()}
+function entry(){if(!state[currentDate])state[currentDate]={day:currentDay,exercises:{},meta:{waist:'',refLift:'',fatigue:'',notes:''}};const e=state[currentDate];e.meta=e.meta||{waist:'',refLift:'',fatigue:'',notes:''};e.exercises=e.exercises||{};return e}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+function hasData(e){if(!e)return false;const m=e.meta||{};return Object.values(e.exercises||{}).some(r=>r&&(r.done||r.s1||r.s2))||!!(m.waist||m.refLift||m.fatigue||m.notes)||!!e.start}
+function fmtDur(ms){const s=Math.max(0,Math.floor(ms/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function durMin(e){if(!e||!e.start)return null;return Math.round(((e.end||Date.now())-e.start)/60000)}
+function refreshDates(){const ds=Object.keys(state).filter(d=>hasData(state[d])).sort().reverse();$('savedCountBadge').textContent=`${ds.length} ${ds.length===1?'fecha guardada':'fechas guardadas'}`;const s=$('savedDatesSelect');s.innerHTML='<option value="">Historial de fechas...</option>';ds.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=`${d} (${state[d].day||inferDay(d)})`;if(d===currentDate)o.selected=true;s.appendChild(o)})}
+function lastFor(exId){const ds=Object.keys(state).filter(d=>d<currentDate&&state[d].exercises&&state[d].exercises[exId]&&(state[d].exercises[exId].s1||state[d].exercises[exId].s2)).sort();if(!ds.length)return null;const d=ds[ds.length-1];return Object.assign({d:d},state[d].exercises[exId])}
+function syncDate(){$('sessionDate').value=currentDate;currentDay=(state[currentDate]&&state[currentDate].day)||inferDay(currentDate);const m=entry().meta;$('waistInput').value=m.waist||'';$('refLiftInput').value=m.refLift||'';$('fatigueInput').value=m.fatigue||'';$('sessionNotes').value=m.notes||'';refreshDates();renderTabs();renderList();renderSess()}
+function renderTabs(){const t=$('dayTabs');t.innerHTML='';Object.entries(ROUTINE).forEach(([k,d])=>{const b=document.createElement('button');b.className='tab'+(k===currentDay?' on':'');b.innerHTML=`<b>${d.label}</b><span>${d.short}</span>`;b.type='button';b.addEventListener('click',()=>{currentDay=k;entry().day=k;save();renderTabs();renderList();try{$('exerciseList').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});t.appendChild(b)})}
+function renderList(){const day=ROUTINE[currentDay],ex=entry().exercises,L=$('exerciseList');L.innerHTML='';let done=0;$('dayScheduleBanner').textContent=day.banner;
+day.items.forEach((it,i)=>{const r=ex[it.id]||{done:false,s1:'',s2:''};if(r.done)done++;const single=it.scheme.startsWith('1 ×');const cardio=it.id.endsWith('11');const last=lastFor(it.id);
+const box=document.createElement('div');box.className='ex'+(r.done?' done':'');
+box.innerHTML=`<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" ${r.done?'checked':''}><div style="flex:1"><div class="name">${i+1}. ${it.name}</div><div class="muted">${it.scheme}</div>${last?`<div class="last">Última vez (${last.d}): S1 ${last.s1||'-'}${single?'':' | S2 '+(last.s2||'-')}</div>`:''}</div></div>
+<div class="w"><input class="a" inputmode="decimal" placeholder="${cardio?'Min / incl.':'S1 kg/lb'}" value="${(r.s1||'').replace(/"/g,'&quot;')}"><input class="b" inputmode="decimal" ${single?'disabled':''} placeholder="${single?'1× (---)':cardio?'Vel. / notas':'S2 kg/lb'}" value="${single?'':(r.s2||'').replace(/"/g,'&quot;')}"></div>`;
+const [chk]=box.getElementsByTagName('input');chk.onchange=()=>{ex[it.id]=Object.assign({},ex[it.id]||r,{done:chk.checked});if(chk.checked&&!entry().start){entry().start=Date.now();renderSess()}save();renderList()};
+box.querySelector('.a').oninput=e=>{ex[it.id]=Object.assign({},ex[it.id]||r,{s1:e.target.value});save()};
+if(!single)box.querySelector('.b').oninput=e=>{ex[it.id]=Object.assign({},ex[it.id]||r,{s2:e.target.value});save()};
+L.appendChild(box)});
+$('progressText').textContent=`${done} / ${day.items.length} completados (${currentDate})`}
+const keyMap={waistInput:'waist',refLiftInput:'refLift',fatigueInput:'fatigue',sessionNotes:'notes'};
+Object.keys(keyMap).forEach(id=>$(id).oninput=e=>{entry().meta[keyMap[id]]=e.target.value;save()});
+$('sessionDate').onchange=e=>{if(!e.target.value)return;currentDate=e.target.value<START_DATE?START_DATE:e.target.value;syncDate()};
+$('prevDateBtn').onclick=()=>{const s=shiftISO(currentDate,-1);currentDate=s<START_DATE?START_DATE:s;syncDate()};
+$('nextDateBtn').onclick=()=>{currentDate=shiftISO(currentDate,1);syncDate()};
+$('savedDatesSelect').onchange=e=>{if(e.target.value){currentDate=e.target.value;syncDate()}};
+// Session duration
+function renderSess(){const e=state[currentDate];if(!e||!e.start){$('sessClock').textContent='00:00:00';$('sessInfo').textContent='Sin iniciar';$('sessStart').textContent='▶ Iniciar sesión';return}
+$('sessClock').textContent=fmtDur((e.end||Date.now())-e.start);const st=new Date(e.start).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+$('sessInfo').textContent=e.end?`Inicio ${st} • Fin ${new Date(e.end).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} • ${durMin(e)} min`:`En curso desde ${st}`;$('sessStart').textContent=e.end?'↺ Reanudar':'En curso'}
+$('sessStart').onclick=()=>{const e=entry();if(!e.start)e.start=Date.now();else if(e.end){e.start+=Date.now()-e.end;delete e.end}save();renderSess();toast('Sesión iniciada 💪')};
+$('sessEnd').onclick=()=>{const e=entry();if(!e.start)return toast('Primero inicia la sesión');if(!e.end)e.end=Date.now();save();renderSess();toast(`Sesión guardada: ${durMin(e)} min`)};
+setInterval(()=>{const e=state[currentDate];if(e&&e.start&&!e.end)renderSess()},1000);
+// History
+function allItems(){return Object.values(ROUTINE).flatMap(d=>d.items.map(i=>Object.assign({},i,{day:d.label})))}
+function fillExSel(){const s=$('exHistSel');s.innerHTML='';allItems().filter(i=>!i.id.endsWith('11')).forEach(i=>{const o=document.createElement('option');o.value=i.id;o.textContent=`${i.day.split(' —')[0]} • ${i.name}`;s.appendChild(o)});s.onchange=renderHistory}
+function num(v){const m=String(v||'').replace(',','.').match(/[\d.]+/);return m?parseFloat(m[0]):null}
+function renderHistory(){const ds=Object.keys(state).filter(d=>hasData(state[d])).sort();
+const ses=ds.filter(d=>Object.values(state[d].exercises||{}).some(r=>r.done)||state[d].start);$('kSes').textContent=ses.length;
+const durs=ds.map(d=>state[d].end?durMin(state[d]):null).filter(x=>x);$('kDur').textContent=durs.length?Math.round(durs.reduce((a,b)=>a+b,0)/durs.length)+' min':'—';
+const w=ds.filter(d=>state[d].meta&&state[d].meta.waist);$('kWaist').textContent=w.length?state[w[w.length-1]].meta.waist+' cm':'—';
+$('sessBody').innerHTML=ds.slice().reverse().map(d=>{const e=state[d],day=ROUTINE[e.day]||ROUTINE[inferDay(d)];const c=day.items.filter(i=>((e.exercises||{})[i.id]||{}).done).length;return`<tr><td>${d}</td><td>${day.label.split(' —')[0]}</td><td>${e.start?(e.end?durMin(e)+' min':'en curso'):'—'}</td><td>${c}/${day.items.length}</td><td>${(e.meta&&e.meta.waist)||'—'}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">Aún no hay sesiones</td></tr>';
+const id=$('exHistSel').value;const pts=ds.filter(d=>state[d].exercises&&state[d].exercises[id]&&(state[d].exercises[id].s1||state[d].exercises[id].s2)).map(d=>Object.assign({d:d},state[d].exercises[id]));
+$('exHistBody').innerHTML=pts.slice().reverse().map(p=>`<tr><td>${p.d}</td><td>${p.s1||'-'}</td><td>${p.s2||'-'}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Sin registros de este ejercicio</td></tr>';
+drawChart(pts.map(p=>({d:p.d,v:num(p.s1)})).filter(p=>p.v!==null))}
+function drawChart(p){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#94a3b8';x.font='24px system-ui';
+if(p.length<2){x.fillText(p.length?`Un registro: ${p[0].v}`:'Registra pesos para ver tu progreso',30,c.height/2);return}
+const vs=p.map(q=>q.v),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1,P=50,W=c.width-2*P,H=c.height-2*P;
+x.strokeStyle='#2dd4bf';x.lineWidth=4;x.beginPath();p.forEach((q,i)=>{const X=P+i*W/(p.length-1),Y=P+H-(q.v-mn)/r*H;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+p.forEach((q,i)=>{const X=P+i*W/(p.length-1),Y=P+H-(q.v-mn)/r*H;x.fillStyle='#7dd3fc';x.beginPath();x.arc(X,Y,7,0,7);x.fill()});
+x.fillStyle='#94a3b8';x.fillText(`${mn}`,8,P+H);x.fillText(`${mx}`,8,P+10);x.fillText(p[0].d,P,c.height-10);x.textAlign='right';x.fillText(p[p.length-1].d,c.width-P,c.height-10);x.textAlign='left'}
+// Rest timer
+let remaining=180,iv=null;const show=()=>$('timerDisplay').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+$('toggleTimer').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('toggleTimer').textContent='Continuar'}else{if(remaining<=0)remaining=180;$('toggleTimer').textContent='Pausar';const endAt=Date.now()+remaining*1000;iv=setInterval(()=>{remaining=Math.max(0,Math.round((endAt-Date.now())/1000));show();if(remaining<=0){clearInterval(iv);iv=null;$('toggleTimer').textContent='Iniciar 3m';toast('¡3 minutos listos! Siguiente serie.');try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(_e){}}},250)}};
+$('resetTimer').onclick=()=>{clearInterval(iv);iv=null;remaining=180;$('toggleTimer').textContent='Iniciar 3m';show()};
+// Actions
+$('clearDayBtn').onclick=()=>{if(!confirm(`¿Borrar el registro de ${currentDate}?`))return;delete state[currentDate];save();syncDate();toast(`Registro de ${currentDate} limpiado.`)};
+$('exportBtn').onclick=async()=>{const day=ROUTINE[currentDay],e=entry(),m=e.meta;const t=[`Fecha: ${currentDate} — ${day.label} (${day.short})`,`Duración: ${e.start?durMin(e)+' min':'-'}`,...day.items.map((it,i)=>{const r=e.exercises[it.id]||{};return`${i+1}. ${it.name} [${r.done?'OK':'PEND'}] — S1: ${r.s1||'-'} | S2: ${it.scheme.startsWith('1 ×')?'---':(r.s2||'-')}`}),`Control: Cintura ${m.waist||'-'} cm | Ref: ${m.refLift||'-'} | Fatiga: ${m.fatigue||'-'}`,...(m.notes?[`Notas: ${m.notes}`]:[])].join('\n');
+try{await navigator.clipboard.writeText(t)}catch(_e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Resumen copiado al portapapeles.')};
+function dl(name,content,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('backupBtn').onclick=()=>{dl(`plan_b_respaldo_${todayISO()}.json`,JSON.stringify(state,null,1),'application/json');toast('Respaldo exportado')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);state=Object.assign({},state,d);save();syncDate();toast('Respaldo importado ✅')}catch(_e){toast('Archivo inválido')}};rd.readAsText(f)};
+$('csvBtn').onclick=()=>{const rows=[['Fecha','Dia','Duracion_min','Ejercicio','Hecho','S1','S2','Cintura_cm','Ref','Fatiga','Notas']];Object.keys(state).sort().forEach(d=>{const e=state[d];if(!hasData(e))return;const day=ROUTINE[e.day]||ROUTINE[inferDay(d)],m=e.meta||{};day.items.forEach(it=>{const r=(e.exercises||{})[it.id]||{};rows.push([d,day.label,e.end?durMin(e):'',it.name,r.done?'Si':'No',r.s1||'',r.s2||'',m.waist||'',m.refLift||'',m.fatigue||'',m.notes||''])})});
+dl(`plan_b_historial_${todayISO()}.csv`,'\ufeff'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv;charset=utf-8');toast('CSV exportado')};
+$('downloadHtmlBtn').onclick=()=>{dl('plan_b_2027_completo.html','<!DOCTYPE html>\n'+document.documentElement.outerHTML,'text/html;charset=utf-8');toast('Descargado plan_b_2027_completo.html')};
+try{fillExSel();syncDate();show();renderHistory();var nj=document.getElementById('noJs');if(nj&&nj.parentNode)nj.parentNode.removeChild(nj)}catch(err){var w=document.getElementById('jsErr');if(w){w.style.display='block';w.textContent='Modo básico activo (detalle: '+(err&&err.message||err)+'). Abre en Safari para guardar pesos.'}}
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

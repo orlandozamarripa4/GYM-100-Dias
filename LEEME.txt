@@ -1,0 +1,15 @@
+PLAN B 2027 - APP PARA IPHONE
+
+Este ZIP contiene una PWA lista para publicar en un servidor HTTPS.
+No se debe abrir index.html dentro de la vista previa de SharePoint/Copilot.
+
+PUBLICACION EN GITHUB PAGES (repositorio publico; NO subas datos personales ni respaldos):
+1. Crea un repositorio nuevo en GitHub y sube SOLO los cinco archivos de la carpeta web (index.html, manifest.webmanifest, sw.js, icon.svg, apple-touch-icon.png).
+2. En Settings > Pages, selecciona Deploy from a branch, main, / (root), y guarda.
+3. Abre la URL HTTPS que GitHub te proporcione desde Safari en el iPhone.
+4. Toca Compartir > Agregar a pantalla de inicio.
+5. Usa la app desde ese icono. El historial se guarda localmente en ese dispositivo, no en GitHub.
+6. Exporta un respaldo JSON semanal y guardalo en Archivos/iCloud Drive; importalo para restaurar los datos.
+
+PRIVACIDAD: El codigo de la app se publicaria en un repositorio publico, pero los pesos e historial permanecen en el almacenamiento local del navegador y NO se suben al repositorio. No incluyas archivos JSON/CSV de tus registros al publicar.
+NOTA: El archivo HTML local no equivale a una app instalada; se requiere una URL HTTPS para el service worker.
